@@ -45,6 +45,11 @@ public final class Breeding {
 	 */
 	private static final int MOST_SHOWN = 8;
 
+	/** What feeds what is a tag, so a data pack's answer: a reload or another world asks again. */
+	static void forget() {
+		FOODS.clear();
+	}
+
 	/**
 	 * The picture and the word for what this one eats, or null when it is not an animal or
 	 * nothing feeds it.
