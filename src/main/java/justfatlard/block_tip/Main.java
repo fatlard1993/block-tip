@@ -90,8 +90,16 @@ public class Main implements ModInitializer {
 			Slices.forget(handler.getPlayer().getUUID());
 		});
 
-		// What a block drops is a data pack's answer, so a reload makes ours a guess.
-		ServerLifecycleEvents.END_DATA_PACK_RELOAD.register((server, resources, success) -> Drops.forget());
+		// What a block drops and what an animal eats are a data pack's answers, so a reload makes
+		// ours a guess, and so does the next world opened in the same game.
+		ServerLifecycleEvents.END_DATA_PACK_RELOAD.register((server, resources, success) -> {
+			Drops.forget();
+			Breeding.forget();
+		});
+		ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
+			Drops.forget();
+			Breeding.forget();
+		});
 
 		LOGGER.info("[{}] Loaded (server-side with Pandorical)", MOD_ID);
 	}
