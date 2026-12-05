@@ -18,6 +18,7 @@ Install server-side alongside its declared dependencies (see `fabric.mod.json`);
 | `Growth.java` | How grown the block is, a mod's answer first and then its age: the green fill and the ripe mark |
 | `Breeding.java` | What an animal breeds on, probed once per species |
 | `Interactions.java` | What an animal gives you and what to hold for it |
+| `HeldItem.java` | Noticing a hotbar switch, and the card for the item for the seconds chosen |
 | `ModNames.java` | Which mod a block or creature came from |
 | `BreakProgress.java` | How far through the block each player is, for the break bar |
 | `mixin/DestroyProgressMixin.java` | Reads the mining fraction as vanilla computes it |
