@@ -13,7 +13,9 @@ Install server-side alongside its declared dependencies (see `fabric.mod.json`);
 | `Main.java` | Entry point; the tick that asks what each player is looking at, and the mods menu page |
 | `Sighted.java` | The raycast, and reducing a block or creature to a picture and a name |
 | `TipHud.java` | The card, and only sending it when the answer changes |
+| `Slices.java` | The strip under the card that holds other mods' `slice` lines |
 | `VanillaTips.java` | The facts vanilla keeps to itself, crop growth, the spawn mark and a player head's owner |
+| `Growth.java` | How grown the block is, a mod's answer first and then its age: the green fill and the ripe mark |
 | `Breeding.java` | What an animal breeds on, probed once per species |
 | `Interactions.java` | What an animal gives you and what to hold for it |
 | `ModNames.java` | Which mod a block or creature came from |
@@ -81,8 +83,14 @@ BlockTipApi.describeEntity((entity, player) -> ...);
 // or as a picture, where a picture says it better
 BlockTipApi.illustrate((level, pos, state, player) -> new BlockTipApi.Tip("Keeps a template", "minecraft:bread"));
 
+// or two pictures and an arrow, hold this and get that, with the line empty where the pictures say it all
+BlockTipApi.illustrate((level, pos, state, player) -> new BlockTipApi.Tip("", "minecraft:bucket", "minecraft:milk_bucket"));
+
 // the picture for a block that has no item of its own
 BlockTipApi.icon("your-mod:worldgen_only_block", "minecraft:oak_leaves");
+
+// or a stack for this one block, drawn with its components: null to keep the block's item
+BlockTipApi.icon((level, pos, state, player) -> ...);
 
 // the card's title for a creature whose own name is wrong: return null to keep it
 BlockTipApi.nameEntity((entity, player) -> ...);
@@ -115,7 +123,7 @@ A mod compiling against this should declare the version it needs as `breaks`, no
 
 One line each, deliberately. The card stays readable because it is small; a mod that wants a paragraph wants a book.
 
-Several mods can have something to say about the same block, and the card shows as many of their lines as its width will hold, separated by a dot. Priority decides the order, so what falls off the end of a full line is the least important thing on it. Keep a line short enough to share.
+Several mods can have something to say about the same block, and the card shows as many of their lines as its width will hold, separated by a dot. Priority decides the order (`describe(priority, ...)` and `illustrate(priority, ...)`, higher first, 0 without one), so what falls off the end of a full line is the least important thing on it. Keep a line short enough to share.
 
 ### What It Will Not Say
 
