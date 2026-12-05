@@ -2,6 +2,7 @@ package justfatlard.block_tip.gametest;
 
 import justfatlard.block_tip.Slices;
 import justfatlard.block_tip.api.BlockTipApi;
+import justfatlard.pandorical.gametest.Smoke;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestServerConnection;
@@ -25,6 +26,8 @@ public final class SlicesStay implements FabricClientGameTest {
 
 	@Override
 	public void runTest(ClientGameTestContext context) {
+		// A smoke run is the SmokeTest's; this builds a world, so only a full run comes here.
+		if (!Smoke.full()) return;
 		try (TestSingleplayerContext world = context.worldBuilder().create()) {
 			TestServerContext server = world.getServer();
 			TestServerConnection connection = world.getConnection();
