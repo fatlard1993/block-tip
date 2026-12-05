@@ -53,6 +53,9 @@ public class Main implements ModInitializer {
 				},
 				(player, id) -> TipPreferences.show(player.level(), player.getUUID(), id))
 			.describe("Never named on a card. Look at a block and /blocktip hide to add one");
+		HeldItem.seconds = justfatlard.pandorical.api.PandoricalApi.settings().group(MOD_ID, "Block Tip")
+			.number("held", "Held item", 0, HeldItem.MOST_SECONDS, 1, HeldItem.DEFAULT_SECONDS)
+			.describe("Seconds the card names the item you switch to; 0 for never");
 		VanillaTips.register();
 
 		ServerTickEvents.END_SERVER_TICK.register(server -> {
@@ -60,6 +63,8 @@ public class Main implements ModInitializer {
 			// card's own rate would fill in two steps on anything softer than stone.
 			for (ServerPlayer player : server.getPlayerList().getPlayers()) {
 				try {
+					// A switch is answered on the tick it happens, not up to a quarter second later.
+					if (HeldItem.notice(player, server.getTickCount())) tick(player);
 					TipHud.progress(player, BreakProgress.of(player));
 				} catch (Throwable error) {
 					if (firstTime("progress", error)) {
@@ -87,6 +92,7 @@ public class Main implements ModInitializer {
 
 		ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> {
 			TipHud.forget(handler.getPlayer().getUUID());
+			HeldItem.forget(handler.getPlayer().getUUID());
 			Slices.forget(handler.getPlayer().getUUID());
 		});
 
@@ -148,6 +154,12 @@ public class Main implements ModInitializer {
 		if (player.isSpectator()) {
 			TipHud.clear(player);
 			return false;
+		}
+
+		Sighted held = HeldItem.showing(player, player.level().getServer().getTickCount());
+		if (held != null) {
+			TipHud.update(player, held);
+			return true;
 		}
 
 		Sighted sighted = Sighted.inFrontOf(player);

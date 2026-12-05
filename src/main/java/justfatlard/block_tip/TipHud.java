@@ -610,6 +610,11 @@ public final class TipHud {
 		return sighted == null ? -1 : topOf(sighted) + heightOf(sighted);
 	}
 
+	/** What the card up for this player says, or null with none. */
+	public static Sighted showing(UUID player) {
+		return showing.get(player);
+	}
+
 	/** How wide the card up for this player is, or a card's ordinary width with none. */
 	static int widthOf(UUID player) {
 		Sighted sighted = showing.get(player);

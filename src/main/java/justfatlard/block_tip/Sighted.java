@@ -263,7 +263,7 @@ public record Sighted(String blockId, String itemId, String itemComponents, Stri
 	 * so the client says it in its own language. Anything else, including a name
 	 * somebody typed, travels as it reads.
 	 */
-	private static String textOf(Component name) {
+	static String textOf(Component name) {
 		if (name.getContents() instanceof TranslatableContents translatable) {
 			return translatable.getKey();
 		}

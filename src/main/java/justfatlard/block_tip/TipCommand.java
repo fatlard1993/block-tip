@@ -1,6 +1,7 @@
 package justfatlard.block_tip;
 
 import com.mojang.brigadier.CommandDispatcher;
+import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.builder.ArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
@@ -22,7 +23,8 @@ import net.minecraft.world.level.block.Block;
 
 /**
  * {@code /blocktip} on its own flips it, {@code /blocktip on}, {@code off} and
- * {@code sneak} say which way.
+ * {@code sneak} say which way. {@code /blocktip held <seconds>} sets how long a hotbar switch
+ * puts the item on the card, {@code held off} never.
  *
  * <p>Bare toggle first because that is what someone types when the tips are in
  * the way and they want them gone now. The explicit forms exist because "type
@@ -73,6 +75,11 @@ public final class TipCommand {
 				.then(Commands.literal("all").executes(context -> showAll(context.getSource())))
 				.then(named(blocks, false, 1)))
 			.then(Commands.literal("hidden").executes(context -> list(context.getSource())))
+			.then(Commands.literal("held")
+				.executes(context -> held(context.getSource()))
+				.then(Commands.literal("off").executes(context -> held(context.getSource(), 0)))
+				.then(Commands.argument("seconds", IntegerArgumentType.integer(0, HeldItem.MOST_SECONDS))
+					.executes(context -> held(context.getSource(), IntegerArgumentType.getInteger(context, "seconds")))))
 			.then(Commands.literal("marks").executes(context -> marks(context.getSource()))));
 	}
 
@@ -177,6 +184,22 @@ public final class TipCommand {
 			said(player, line);
 		}
 		return 1;
+	}
+
+	private static int held(CommandSourceStack source) throws CommandSyntaxException {
+		ServerPlayer player = source.getPlayerOrException();
+		return said(player, heldWords(HeldItem.seconds.get(player)));
+	}
+
+	private static int held(CommandSourceStack source, int seconds) throws CommandSyntaxException {
+		ServerPlayer player = source.getPlayerOrException();
+		HeldItem.seconds.set(player, seconds);
+		return said(player, heldWords(seconds));
+	}
+
+	private static String heldWords(int seconds) {
+		if (seconds == 0) return "Switching items leaves the card alone";
+		return "Switching items names the item for " + seconds + (seconds == 1 ? " second" : " seconds");
 	}
 
 	private static int said(ServerPlayer player, String words) {
