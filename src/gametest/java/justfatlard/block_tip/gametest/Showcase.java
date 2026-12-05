@@ -1,6 +1,7 @@
 package justfatlard.block_tip.gametest;
 
 import justfatlard.pandorical.api.PandoricalApi;
+import justfatlard.pandorical.gametest.Pictures;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestServerConnection;
@@ -22,6 +23,8 @@ public final class Showcase implements FabricClientGameTest {
 
 	@Override
 	public void runTest(ClientGameTestContext context) {
+		// Only a picture comes of this, so without -Ppictures its world is not built at all.
+		if (!Pictures.wanted()) return;
 		try (TestSingleplayerContext world = context.worldBuilder().create()) {
 			TestServerContext server = world.getServer();
 			TestServerConnection connection = world.getConnection();
