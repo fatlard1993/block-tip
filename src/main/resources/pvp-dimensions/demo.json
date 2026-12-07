@@ -1,5 +1,6 @@
 {
   "demo": {
+    "guide": { "name": "Tipster", "disguise": "minecraft:wandering_trader" },
     "name": "Block Tip",
     "icon": "minecraft:spyglass",
     "about": [
