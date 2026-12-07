@@ -3,6 +3,9 @@
     "Look at anything and a small card at the top of the screen gives you its picture, its name, and the one thing about it that looking cannot tell you."
   ],
   "versions": {
+    "1.3.4": [
+      "The demo's guide is Tipster as a wandering trader, where npcd is installed."
+    ],
     "1.3.3": [
       "Builds against Fabric API 0.168.0 and Loader 0.20.1, the suite's pin.",
       "Switching to another item names it on the card for two seconds, with its enchantments, potion effects, lore and wear; /blocktip held sets how long, or off."
