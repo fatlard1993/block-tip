@@ -1,7 +1,7 @@
 package justfatlard.block_tip;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
+import net.minecraft.commands.arguments.IntegerArgument;
 import com.mojang.brigadier.builder.ArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
@@ -78,15 +78,15 @@ public final class TipCommand {
 			.then(Commands.literal("held")
 				.executes(context -> held(context.getSource()))
 				.then(Commands.literal("off").executes(context -> held(context.getSource(), 0)))
-				.then(Commands.argument("seconds", IntegerArgumentType.integer(0, HeldItem.MOST_SECONDS))
-					.executes(context -> held(context.getSource(), IntegerArgumentType.getInteger(context, "seconds")))))
+				.then(Commands.argument("seconds", IntegerArgument.integer(0, HeldItem.MOST_SECONDS))
+					.executes(context -> held(context.getSource(), IntegerArgument.getInteger(context, "seconds")))))
 			.then(Commands.literal("marks").executes(context -> marks(context.getSource()))));
 	}
 
 	/** The same argument, nested in itself, so one command can name several blocks. */
 	private static ArgumentBuilder<CommandSourceStack, ?> named(CommandBuildContext blocks, boolean hide,
 			int depth) {
-		var argument = Commands.argument(slot(depth), BlockStateArgument.block(blocks))
+		var argument = Commands.argument(slot(depth), BlockStateArgument.block())
 			.executes(context -> change(context, hide, depth));
 
 		if (depth < MOST_AT_ONCE) argument.then(named(blocks, hide, depth + 1));
