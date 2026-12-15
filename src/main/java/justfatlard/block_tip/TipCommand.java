@@ -177,7 +177,7 @@ public final class TipCommand {
 		for (String line : List.of(
 			"\u2620  mobs can appear on this block",
 			"\u2714  what you are holding will do",
-			"+  right tool, too soft - it will break but drop nothing",
+			"+  right tool, too soft: it will break but drop nothing",
 			"\u2718  wrong tool, or a crop that is not ready",
 			"*  optional: the tool shown is quicker, or keeps the block itself",
 			"a red edge along the bottom  how much fight is left in it; green, how far a crop has grown")) {
