@@ -22,6 +22,7 @@ public class Main implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
+		justfatlard.pandorical.api.PandoricalApi.commandHelp().describe("/blocktip", "How long the card names an item you switch to: held and a number of seconds, or held off");
 		TipCommand.register();
 
 		// The same choice the command offers, on the settings screen, reading and writing the
