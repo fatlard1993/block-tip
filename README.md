@@ -1,31 +1,13 @@
 # Block Tip
 
-A Minecraft Fabric mod. Names what you are looking at.
-
-## Screenshots
+Look at anything and a small card at the top of the screen gives you its picture, its name, and the one thing about it that looking cannot tell you.
 
 ![A field of wheat: the card names it and its growth is a green edge along the bottom](crop-card.png)
 ![A cow called Buttercup: what it follows, what it can be milked for, and how it is doing](creature-card.png)
 
-## What This Mod Does
-
 Look at a block or a creature within six blocks and its picture and name appear in a small card at the top of the screen, clear of the effect icons and under any boss bar that is up.
 
 The card has two rows at most. The first is the name; the second, when there is anything to say, is one line of facts, as many as fit, least important cut first. Marks at the ends of the name line answer "will this tool do?" and "can mobs spawn here?" at a glance.
-
-## Turning It Off
-
-| Command | Effect |
-|---------|--------|
-| `/blocktip` | Flip it, whichever way it currently is |
-| `/blocktip on` | On |
-| `/blocktip off` | Off |
-| `/blocktip sneak` | Only while sneaking |
-| `/blocktip marks` | What the marks on the card mean, said in chat |
-
-Anyone can use them, and each changes only your own card. It is on by default. The bare toggle gives back whatever you had, so turning tips off and on again returns you to sneak mode if that is where you were.
-
-The same choice is on Block Tip's page in the Pandorical mods menu, as **Show tips**: Always, When sneaking or Off. It is the same setting as the command.
 
 ## The Item You Switch To
 
@@ -40,19 +22,6 @@ It only reacts to a real switch: another slot, or a different item in the same s
 | `/blocktip held off` | Never name the held item |
 
 The same setting is on Block Tip's page in the Pandorical mods menu, as **Held item**. It follows **Show tips**: with tips off, or set to when sneaking and you aren't sneaking, there is no held-item card either.
-
-## Blocks You Already Know
-
-| Command | Effect |
-|---------|--------|
-| `/blocktip hide` | Never name the block you are looking at again |
-| `/blocktip hide <block> [<block>...]` | The same, for up to five named blocks |
-| `/blocktip show` | Name the block you are looking at again |
-| `/blocktip show <block> [<block>...]` | The same, for up to five named blocks |
-| `/blocktip show all` | Forget the whole list |
-| `/blocktip hidden` | Read the list back |
-
-`show` works by looking at a hidden block even though no card appears for it. The list is per player and survives a mod being uninstalled for a while. The mods menu page lists the same blocks under **Hidden blocks**, each with a button to bring it back.
 
 ## Details Worth Knowing
 
@@ -88,7 +57,7 @@ An animal's line starts with what it breeds on, the food's picture in front of i
 
 What it gives you sits at the far end of the line, as two pictures and an arrow: bucket to milk for a grown cow or goat, bowl to stew for a grown mooshroom, shears to wool of its colour for a grown sheep that has not been sheared.
 
-### The skull
+### The Skull
 
 A skull on the top-left corner of the block's picture means mobs can spawn on top of that block: the space above it has a block light level of zero.
 
@@ -111,7 +80,44 @@ Red means swinging costs you something; yellow and green mean it does not. Each 
 
 When a boss bar is up, the card moves below it and takes its width. Looking at the creature that owns the bar, the card drops the health, and a vanilla boss such as the dragon gets no card at all, since the bar already says everything. A modded boss still gets a card, showing which mod it is from.
 
-## For Other Mods
+## Turning It Off
+
+| Command | Effect |
+|---------|--------|
+| `/blocktip` | Flip it, whichever way it currently is |
+| `/blocktip on` | On |
+| `/blocktip off` | Off |
+| `/blocktip sneak` | Only while sneaking |
+| `/blocktip marks` | What the marks on the card mean, said in chat |
+
+Anyone can use them, and each changes only your own card. It is on by default. The bare toggle gives back whatever you had, so turning tips off and on again returns you to sneak mode if that is where you were.
+
+The same choice is on Block Tip's page in the Pandorical mods menu, as **Show tips**: Always, When sneaking or Off. It is the same setting as the command.
+
+## Blocks You Already Know
+
+| Command | Effect |
+|---------|--------|
+| `/blocktip hide` | Never name the block you are looking at again |
+| `/blocktip hide <block> [<block>...]` | The same, for up to five named blocks |
+| `/blocktip show` | Name the block you are looking at again |
+| `/blocktip show <block> [<block>...]` | The same, for up to five named blocks |
+| `/blocktip show all` | Forget the whole list |
+| `/blocktip hidden` | Read the list back |
+
+`show` works by looking at a hidden block even though no card appears for it. The list is per player and survives a mod being uninstalled for a while. The mods menu page lists the same blocks under **Hidden blocks**, each with a button to bring it back.
+
+## For server owners
+
+### Pandorical
+
+Block Tip runs server-side, and Pandorical is required on the server. The card is a Pandorical HUD, so a client with Pandorical needs no Block Tip jar. A vanilla client sees no card, though `/blocktip` still works for it.
+
+### Compatibility
+
+Jade and WTHIT name what you are looking at too, so with either installed you would see two labels; its manifest lists them as conflicts, so the loader says so at startup.
+
+### For Other Mods
 
 Other mods can add to the card through `BlockTipApi`:
 
@@ -129,18 +135,10 @@ Other mods can add to the card through `BlockTipApi`:
 
 Signatures, examples and the `breaks` version to declare are in [DEVELOPMENT.md](DEVELOPMENT.md#api-for-other-mods). [Crafter Template](https://github.com/fatlard1993/crafter-template), [Player Trade](https://github.com/fatlard1993/player-trade) and [Hemp Craft](https://github.com/fatlard1993/hemp-craft) are among the mods that use it.
 
-## Pandorical
-
-Block Tip runs server-side, and Pandorical is required on the server. The card is a Pandorical HUD, so a client with Pandorical needs no Block Tip jar. A vanilla client sees no card, though `/blocktip` still works for it.
-
-## Works with other mods
-
-Jade and WTHIT name what you are looking at too, so with either installed you would see two labels; its manifest lists them as conflicts, so the loader says so at startup.
-
-## Development
+### Development
 
 Installing, building and the map of the source are in [DEVELOPMENT.md](DEVELOPMENT.md).
 
-## License
+### License
 
 MIT, see [LICENSE](LICENSE).
