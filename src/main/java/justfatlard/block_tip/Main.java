@@ -53,7 +53,14 @@ public class Main implements ModInitializer {
 					return named;
 				},
 				(player, id) -> TipPreferences.show(player.level(), player.getUUID(), id))
-			.describe("Never named on a card. Look at a block and /blocktip hide to add one");
+			.describe("Never named on a card. Look at a block and press Hide in the Block Tip menu, or /blocktip hide, to add one");
+		// Hiding a block was a look and a typed command, which a player on a pad cannot type. The
+		// block is still under the crosshair with the menu open, so the same commands are buttons.
+		// The list itself is on the settings page, each block with its own button to bring it back.
+		justfatlard.pandorical.api.PandoricalApi.actionMenus().suggestMenu(MOD_ID + ":tips", "Block Tip", java.util.List.of(
+			justfatlard.pandorical.api.ActionMenuApi.Button.runs("minecraft:ink_sac", "Hide", "blocktip hide"),
+			justfatlard.pandorical.api.ActionMenuApi.Button.runs("minecraft:glow_ink_sac", "Show", "blocktip show"),
+			justfatlard.pandorical.api.ActionMenuApi.Button.runs("minecraft:book", "Hidden", "pandorical settings")));
 		HeldItem.seconds = justfatlard.pandorical.api.PandoricalApi.settings().group(MOD_ID, "Block Tip")
 			.number("held", "Held item", 0, HeldItem.MOST_SECONDS, 1, HeldItem.DEFAULT_SECONDS)
 			.describe("Seconds the card names the item you switch to; 0 for never");

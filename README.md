@@ -105,6 +105,8 @@ The same choice is on Block Tip's page in the Pandorical mods menu, as **Show ti
 | `/blocktip show all` | Forget the whole list |
 | `/blocktip hidden` | Read the list back |
 
+The same is in the action menus (J, or up on a controller's d-pad), with no typing: the **Block Tip** menu has **Hide** and **Show** for the block you are looking at, and **Hidden**, which opens the settings, where the list is.
+
 `show` works by looking at a hidden block even though no card appears for it. The list is per player and survives a mod being uninstalled for a while. The mods menu page lists the same blocks under **Hidden blocks**, each with a button to bring it back.
 
 ## For server owners
