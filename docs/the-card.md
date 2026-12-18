@@ -1,0 +1,43 @@
+# What the card says
+
+## Details worth knowing
+
+- **Names arrive in your own language.** The facts under the name are in the server's language.
+- **Blocks with no item still get named.** Fire, portals, the top half of a door: name, no picture.
+- **Creatures show what middle-click would give you**: a spawn egg for a mob, the boat for a boat. Players get a plain head. A creature with a name tag is introduced by it.
+- **A player's head is named for its player.**
+- **Modded things say whose they are**: the mod's name sits small at the end of the name line. Vanilla things say nothing.
+- **Whichever is nearer wins.** A cow in front of a wall names the cow.
+- **The bottom edge is a gauge.** It fills as the block you are mining gives way. On a creature it is a red bar of the health it has left, on a crop a green bar of how far it has grown, full when it is ready to pick.
+- **Spectators get no card.**
+
+## What it says about vanilla
+
+| Looking at | It says |
+|------------|---------|
+| A spawner | **Spawns Zombie** |
+| A furnace | **Smelting**, **Out of fuel**, or **Idle** |
+| A chest | **50% full · 7/15** |
+| Redstone dust | **12/15** |
+| Waxed copper | **Waxed** |
+| A note block | **harp, F#3** |
+| A hive | **3 bees, honey 4/5** |
+| Farmland | **Watered** or **Dry** |
+
+As many as fit share the line, most specific first: a lit furnace with something in it says both what it is doing and how full it is. A redstone power level, from a wire or from what a comparator would read, has a lightning mark in front of it. Container fill is said in quarters, or **Empty**, or **Full**. A loot chest nobody has opened says nothing about its contents, since counting them would roll the loot.
+
+Crop growth is the green fill along the bottom edge: wheat and the other crops, stems, nether wart, cocoa and sweet berries.
+
+### Animals
+
+An animal's line starts with what it breeds on, the food's picture in front of its name. One that takes several foods shows them in turn, a second and a half each and up to eight, every animal of a kind in step.
+
+What it gives you sits at the far end of the line, as two pictures and an arrow: bucket to milk for a grown cow or goat, bowl to stew for a grown mooshroom, shears to wool of its colour for a grown sheep that has not been sheared.
+
+### The skull
+
+A skull on the top-left corner of the block's picture means mobs can spawn on top of that block: the space above it has a block light level of zero.
+
+## Boss bars
+
+When a boss bar is up, the card moves below it and takes its width. Looking at the creature that owns the bar, the card drops the health, and a vanilla boss such as the dragon gets no card at all, since the bar already says everything. A modded boss still gets a card, showing which mod it is from.
