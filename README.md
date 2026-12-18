@@ -4,8 +4,8 @@
 
 Look at anything and a small card at the top of the screen gives you its picture, its name, and the one thing about it that looking cannot tell you.
 
-![A field of wheat: the card names it and its growth is a green edge along the bottom](crop-card.png)
-![A cow called Buttercup: what it follows, what it can be milked for, and how it is doing](creature-card.png)
+![A field of wheat: the card names it and its growth is a green edge along the bottom](screenshots/crop-card.jpg)
+![A cow called Buttercup: what it follows, what it can be milked for, and how it is doing](screenshots/creature-card.jpg)
 
 Anything within six blocks counts, block or creature. The card sits at the top of the screen, clear of the effect icons and under any boss bar that is up.
 
