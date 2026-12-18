@@ -7,11 +7,11 @@ Look at anything and a small card at the top of the screen gives you its picture
 ![A field of wheat: the card names it and its growth is a green edge along the bottom](crop-card.png)
 ![A cow called Buttercup: what it follows, what it can be milked for, and how it is doing](creature-card.png)
 
-Look at a block or a creature within six blocks and its picture and name appear in a small card at the top of the screen, clear of the effect icons and under any boss bar that is up.
+Anything within six blocks counts, block or creature. The card sits at the top of the screen, clear of the effect icons and under any boss bar that is up.
 
 The card has two rows at most. The first is the name; the second, when there is anything to say, is one line of facts, as many as fit, least important cut first. Marks at the ends of the name line answer "will this tool do?" and "can mobs spawn here?" at a glance.
 
-## The Item You Switch To
+## The item you switch to
 
 Switch to another item in your hotbar and the card names it for two seconds: its picture and name, then its enchantments, what a potion does, and any lore, as many as fit on the line. A worn tool's durability shows as a bar along the bottom, in the same colour as the bar under its slot. Then the card goes back to whatever you are looking at.
 
@@ -23,9 +23,9 @@ It only reacts to a real switch: another slot, or a different item in the same s
 | `/blocktip held <seconds>` | Last that long, 1 to 10 |
 | `/blocktip held off` | Never name the held item |
 
-The same setting is on Block Tip's page in the Pandorical mods menu, as **Held item**. It follows **Show tips**: with tips off, or set to when sneaking and you aren't sneaking, there is no held-item card either.
+The same setting is on Block Tip's page in the Pandorical mods menu, as **Held item**. It follows **Show tips**, which is set under **Turning it off**: with tips off, or set to when sneaking and you aren't sneaking, there is no held-item card either.
 
-## Details Worth Knowing
+## Details worth knowing
 
 - **Names arrive in your own language.** The facts under the name are in the server's language.
 - **Blocks with no item still get named.** Fire, portals, the top half of a door: name, no picture.
@@ -36,7 +36,7 @@ The same setting is on Block Tip's page in the Pandorical mods menu, as **Held i
 - **The bottom edge is a gauge.** It fills as the block you are mining gives way. On a creature it is a red bar of the health it has left, on a crop a green bar of how far it has grown, full when it is ready to pick.
 - **Spectators get no card.**
 
-## What It Says About Vanilla
+## What it says about vanilla
 
 | Looking at | It says |
 |------------|---------|
@@ -59,11 +59,11 @@ An animal's line starts with what it breeds on, the food's picture in front of i
 
 What it gives you sits at the far end of the line, as two pictures and an arrow: bucket to milk for a grown cow or goat, bowl to stew for a grown mooshroom, shears to wool of its colour for a grown sheep that has not been sheared.
 
-### The Skull
+### The skull
 
 A skull on the top-left corner of the block's picture means mobs can spawn on top of that block: the space above it has a block light level of zero.
 
-## What To Hold
+## What to hold
 
 The end of the name line says whether what is in your hand will do. Nothing appears when anything will.
 
@@ -78,11 +78,11 @@ The end of the name line says whether what is in your hand will do. Nothing appe
 
 Red means swinging costs you something; yellow and green mean it does not. Each has its own shape as well as its own colour. The book and shears are read from the block's loot table, so they stay right for data packs and modded blocks.
 
-## Boss Bars
+## Boss bars
 
 When a boss bar is up, the card moves below it and takes its width. Looking at the creature that owns the bar, the card drops the health, and a vanilla boss such as the dragon gets no card at all, since the bar already says everything. A modded boss still gets a card, showing which mod it is from.
 
-## Turning It Off
+## Turning it off
 
 | Command | Effect |
 |---------|--------|
@@ -96,7 +96,7 @@ Anyone can use them, and each changes only your own card. It is on by default. T
 
 The same choice is on Block Tip's page in the Pandorical mods menu, as **Show tips**: Always, When sneaking or Off. It is the same setting as the command.
 
-## Blocks You Already Know
+## Blocks you already know
 
 | Command | Effect |
 |---------|--------|
@@ -115,13 +115,13 @@ The same is in the action menus (J, or up on a controller's d-pad), with no typi
 
 ### Pandorical
 
-Block Tip runs server-side, and Pandorical is required on the server. The card is a Pandorical HUD, so a client with Pandorical needs no Block Tip jar. A vanilla client sees no card, though `/blocktip` still works for it.
+Block Tip runs server-side, and needs [Fabric API](https://modrinth.com/mod/fabric-api) and [Pandorical](https://github.com/fatlard1993/pandorical) on the server. The card is a Pandorical HUD, so a client with Pandorical needs no Block Tip jar. A vanilla client sees no card, though `/blocktip` still works for it.
 
 ### Compatibility
 
 Jade and WTHIT name what you are looking at too, so with either installed you would see two labels; its manifest lists them as conflicts, so the loader says so at startup.
 
-### For Other Mods
+### For other mods
 
 Other mods can add to the card through `BlockTipApi`:
 
