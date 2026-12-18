@@ -1,5 +1,7 @@
 # Block Tip
 
+<a href="https://fatlard1993.github.io/ender-index/mod/github/fatlard1993/block-tip"><img src="https://fatlard1993.github.io/ender-index/badge.svg" alt="Listed on ender index" height="20"></a>
+
 Look at anything and a small card at the top of the screen gives you its picture, its name, and the one thing about it that looking cannot tell you.
 
 ![A field of wheat: the card names it and its growth is a green edge along the bottom](crop-card.png)
