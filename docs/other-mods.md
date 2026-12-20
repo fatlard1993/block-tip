@@ -2,6 +2,8 @@
 
 Many of the suite's mods add to the card: a line of facts nothing else shows, a better name, a picture for a block with no item, or a second bar over a creature's health. Each only does so when both mods are installed, and each mod's own docs say more.
 
+![A closed barrel in a dark cellar, read through Let's Cook: milk, an arrow and cheese, Ageing 40%](https://raw.githubusercontent.com/fatlard1993/lets-cook/main/screenshots/barrel-card.jpg)
+
 ## Blocks
 
 - **[Better Trees](https://github.com/fatlard1993/better-trees)**: leaf stairs and cap stairs, which have no item, are drawn as the leaves they copy.
