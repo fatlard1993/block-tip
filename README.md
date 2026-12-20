@@ -25,6 +25,7 @@ The card has two rows at most. The first is the name; the second, when there is 
 - [What to hold](docs/what-to-hold.md): every mark at the end of the name line, and what it means.
 - [The item you switch to](docs/held-item.md): the held-item card, and how long it lasts.
 - [Turning it off, and hiding blocks](docs/commands.md): every `/blocktip` command, and the same choices in the mods menu and the action menus.
+- [With other mods](docs/other-mods.md): what each of the suite's mods adds to the card, from a barrel's ageing to a copper line's signal.
 
 ## For server owners
 
@@ -52,7 +53,7 @@ Other mods can add to the card through `BlockTipApi`:
 - `inspection`: let a claim or protection mod stop the card reading inside other players' blocks (the name still shows)
 - the `block_tip:stand_in` scoreboard tag, for an entity that is really a block
 
-Signatures, examples and the `breaks` version to declare are in [DEVELOPMENT.md](DEVELOPMENT.md#api-for-other-mods). [Crafter Template](https://github.com/fatlard1993/crafter-template), [Player Trade](https://github.com/fatlard1993/player-trade) and [Hemp Craft](https://github.com/fatlard1993/hemp-craft) are among the mods that use it.
+Signatures, examples and the `breaks` version to declare are in [DEVELOPMENT.md](DEVELOPMENT.md#api-for-other-mods). [Crafter Template](https://github.com/fatlard1993/crafter-template), [Player Trade](https://github.com/fatlard1993/player-trade) and [Hemp Craft](https://github.com/fatlard1993/hemp-craft) are among the mods that use it; [With other mods](docs/other-mods.md) lists them all.
 
 ### Development
 
