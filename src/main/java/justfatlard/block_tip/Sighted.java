@@ -86,7 +86,8 @@ public record Sighted(String blockId, String itemId, String itemComponents, Stri
 		return this.nameKey.isEmpty();
 	}
 
-	public static Sighted inFrontOf(ServerPlayer player) {
+	/** The block under the crosshair, whatever creature may stand in front of it. */
+	static BlockHitResult blockUnderCrosshair(ServerPlayer player) {
 		Vec3 eye = player.getEyePosition();
 		Vec3 end = eye.add(player.getViewVector(1.0F).scale(RANGE));
 
@@ -94,8 +95,14 @@ public record Sighted(String blockId, String itemId, String itemComponents, Stri
 		// collide with nothing, so a collision clip passes straight through them and names the dirt
 		// behind instead of the thing being looked at. Outline is the shape the crosshair itself is
 		// drawn around, which makes this agree with what the player can see they are pointing at.
-		BlockHitResult blockHit = player.level().clip(new ClipContext(
+		return player.level().clip(new ClipContext(
 			eye, end, ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE, player));
+	}
+
+	public static Sighted inFrontOf(ServerPlayer player) {
+		Vec3 eye = player.getEyePosition();
+		Vec3 end = eye.add(player.getViewVector(1.0F).scale(RANGE));
+		BlockHitResult blockHit = blockUnderCrosshair(player);
 
 		Vec3 stop = blockHit.getType() == HitResult.Type.MISS ? end : blockHit.getLocation();
 

@@ -482,6 +482,11 @@ public final class TipHud {
 		return sighted.underBossBar() ? BOSS_BAR_WIDTH : WIDTH;
 	}
 
+	/** How much room a block's second line has with no picture on it, in the card this player would get now. */
+	static int lineRoom(ServerPlayer player) {
+		return (BossBars.anyShowing(player) ? BOSS_BAR_WIDTH : WIDTH) - PADDING - CONTENT_X;
+	}
+
 	/** How much room the second line has, which depends on whether a picture is using its start. */
 	private static int detailWidth(Sighted sighted) {
 		int end = !resultIcon(sighted).isBlank() && !exchangeLeads(sighted)
@@ -535,7 +540,7 @@ public final class TipHud {
 		return line.toString();
 	}
 
-	private static int textWidth(String text) {
+	static int textWidth(String text) {
 		int width = 0;
 		for (int index = 0; index < text.length(); index++) {
 			width += advanceOf(text.charAt(index));

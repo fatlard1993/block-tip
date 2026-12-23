@@ -18,13 +18,14 @@
 | A spawner | **Spawns Zombie** |
 | A furnace | **Smelting**, **Out of fuel**, or **Idle** |
 | A chest | **50% full · 7/15** |
+| A book on a chiseled bookshelf | **Sharpness V, Unbreaking III**, or **Title by Author** |
 | Redstone dust | **12/15** |
 | Waxed copper | **Waxed** |
 | A note block | **harp, F#3** |
 | A hive | **3 bees, honey 4/5** |
 | Farmland | **Watered** or **Dry** |
 
-As many as fit share the line, most specific first: a lit furnace with something in it says both what it is doing and how full it is. A redstone power level, from a wire or from what a comparator would read, has a lightning mark in front of it. Container fill is said in quarters, or **Empty**, or **Full**. A loot chest nobody has opened says nothing about its contents, since counting them would roll the loot.
+As many as fit share the line, most specific first: a lit furnace with something in it says both what it is doing and how full it is. A redstone power level, from a wire or from what a comparator would read, has a lightning mark in front of it. A chiseled bookshelf names the one book you are pointing at; a book with more enchantments than fit ends in how many are left, as in **+2**. Container fill is said in quarters, or **Empty**, or **Full**. A loot chest nobody has opened says nothing about its contents, since counting them would roll the loot.
 
 Crop growth is the green fill along the bottom edge: wheat and the other crops, stems, nether wart, cocoa and sweet berries.
 

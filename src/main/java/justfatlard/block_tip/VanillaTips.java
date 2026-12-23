@@ -1,5 +1,18 @@
 package justfatlard.block_tip;
 
+import it.unimi.dsi.fastutil.objects.Object2IntMap;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.OptionalInt;
+import net.minecraft.core.Holder;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.WrittenBookContent;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.ItemEnchantments;
+import net.minecraft.world.level.block.ChiseledBookShelfBlock;
+import net.minecraft.world.level.block.entity.ChiseledBookShelfBlockEntity;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.level.block.entity.SkullBlockEntity;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.item.component.ResolvableProfile;
@@ -64,6 +77,7 @@ public final class VanillaTips {
 	private static final BlockTipApi.TipProvider[] FACTS = {
 		(level, pos, state, player) -> spawner(level, pos),
 		(level, pos, state, player) -> furnace(level, pos, state),
+		(level, pos, state, player) -> shelvedBook(level, pos, state, player),
 		(level, pos, state, player) -> container(level, pos, state),
 		(level, pos, state, player) -> comparator(level, pos, state),
 		(level, pos, state, player) -> redstone(state),
@@ -174,6 +188,56 @@ public final class VanillaTips {
 		boolean fuelled = !furnace.getItem(SLOT_FUEL).isEmpty();
 
 		return waiting && !fuelled ? "Out of fuel" : "Idle";
+	}
+
+	/**
+	 * The book under the crosshair on a chiseled bookshelf.
+	 *
+	 * <p>Every spine looks alike, and the only way vanilla offers to learn which is which is to
+	 * take them out one by one.
+	 */
+	private static String shelvedBook(ServerLevel level, BlockPos pos, BlockState state, ServerPlayer player) {
+		if (!(state.getBlock() instanceof ChiseledBookShelfBlock shelf)) return null;
+		if (!(level.getBlockEntity(pos) instanceof ChiseledBookShelfBlockEntity books)) return null;
+
+		BlockHitResult hit = Sighted.blockUnderCrosshair(player);
+		if (!hit.getBlockPos().equals(pos)) return null;
+		OptionalInt slot = shelf.getHitSlot(hit, state.getValue(ChiseledBookShelfBlock.FACING));
+		if (slot.isEmpty()) return null;
+
+		ItemStack book = books.getItem(slot.getAsInt());
+		return book.isEmpty() ? null : titleOf(book, TipHud.lineRoom(player));
+	}
+
+	/** What the book is for: its enchantments, or its title and who wrote it, or just its name. */
+	static String titleOf(ItemStack book, int room) {
+		String name = book.getHoverName().getString();
+
+		WrittenBookContent written = book.get(DataComponents.WRITTEN_BOOK_CONTENT);
+		if (written != null && !written.author().isBlank()) return name + " by " + written.author();
+
+		List<String> enchantments = new ArrayList<>();
+		ItemEnchantments stored = book.getOrDefault(DataComponents.STORED_ENCHANTMENTS, ItemEnchantments.EMPTY);
+		for (Object2IntMap.Entry<Holder<Enchantment>> entry : stored.entrySet()) {
+			enchantments.add(Enchantment.getFullname(entry.getKey(), entry.getIntValue()).getString());
+		}
+		if (enchantments.isEmpty()) return name;
+
+		String line = book.has(DataComponents.CUSTOM_NAME) ? name + ": " : "";
+		return line + asManyAsFit(enchantments, room - TipHud.textWidth(line));
+	}
+
+	/** Names with commas between, and "+2" for the ones there was no room for; always at least one. */
+	private static String asManyAsFit(List<String> names, int room) {
+		for (int shown = names.size(); shown > 1; shown--) {
+			String line = String.join(", ", names.subList(0, shown)) + left(names.size() - shown);
+			if (TipHud.textWidth(line) <= room) return line;
+		}
+		return names.getFirst() + left(names.size() - 1);
+	}
+
+	private static String left(int count) {
+		return count == 0 ? "" : " +" + count;
 	}
 
 	/**
