@@ -4,6 +4,9 @@
     "Look at anything and a small card at the top of the screen gives you its picture, its name, and the one thing about it that looking cannot tell you."
   ],
   "versions": {
+    "1.3.10": [
+      "Looking at a book on a chiseled bookshelf names it on the card: its enchantments, or its title and who wrote it."
+    ],
     "1.3.7": [
       "A Block Tip menu in the action menus hides or shows the block you are looking at, and opens the list of hidden ones, with nothing to type."
     ],
