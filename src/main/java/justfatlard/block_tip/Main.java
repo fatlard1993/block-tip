@@ -141,6 +141,8 @@ public class Main implements ModInitializer {
 	}
 
 	private static void tick(ServerPlayer player) {
+		// Just joined, their game has not yet said it draws a HUD: a card sent now is dropped, and would count as showing.
+		if (!justfatlard.pandorical.api.PandoricalApi.hasCapability(player, justfatlard.pandorical.api.Capabilities.HUD)) return;
 		boolean allowed = card(player);
 		Slices.update(player, allowed);
 	}

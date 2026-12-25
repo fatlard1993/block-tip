@@ -14,7 +14,8 @@
 			"justfatlard.block_tip.gametest.IconStacks",
 			"justfatlard.block_tip.gametest.HeldItemShows",
 			"justfatlard.block_tip.gametest.HideFromMenu",
-			"justfatlard.block_tip.gametest.ShelvedBooks"
+			"justfatlard.block_tip.gametest.ShelvedBooks",
+			"justfatlard.block_tip.gametest.ShownOnJoining"
 		]
 	},
 	"depends": {
