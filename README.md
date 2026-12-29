@@ -31,7 +31,7 @@ The card has two rows at most. The first is the name; the second, when there is 
 
 ### Pandorical
 
-Block Tip runs server-side, and needs [Fabric API](https://modrinth.com/mod/fabric-api) and [Pandorical](https://github.com/fatlard1993/pandorical) on the server. The card is a Pandorical HUD, so a client with Pandorical needs no Block Tip jar. A vanilla client sees no card, though `/blocktip` still works for it.
+Block Tip runs server-side, and needs [Fabric API](https://modrinth.com/mod/fabric-api) and [Pandorical](https://github.com/fatlard1993/pandorical) on the server. The card is a Pandorical HUD, so players need no Block Tip jar, only Pandorical, without which a Java game cannot join.
 
 ### Compatibility
 
