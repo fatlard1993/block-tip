@@ -10,6 +10,7 @@ import justfatlard.pandorical.api.ComponentType;
 import justfatlard.pandorical.protocol.ComponentUpdate;
 import justfatlard.pandorical.api.HudBuilder;
 import justfatlard.pandorical.api.PandoricalApi;
+import net.minecraft.locale.Language;
 import net.minecraft.server.level.ServerPlayer;
 
 /**
@@ -324,9 +325,10 @@ public final class TipHud {
 				new ComponentUpdate(ICON_ID, Map.of(ComponentType.PROP_ITEM_ID, sighted.itemId(),
 					ComponentType.PROP_ITEM_COMPONENTS, sighted.itemComponents())),
 				new ComponentUpdate(LABEL_ID, Map.of(ComponentType.PROP_TEXT_KEY, sighted.nameKey())),
+				// Both, one of them empty: the card would go on showing the words it had over a key sent after them.
 				new ComponentUpdate(DETAIL_ID, Map.of(
-					detailOf(sighted).joined() ? ComponentType.PROP_TEXT : ComponentType.PROP_TEXT_KEY,
-					detailOf(sighted).text())),
+					ComponentType.PROP_TEXT, detailOf(sighted).words(),
+					ComponentType.PROP_TEXT_KEY, detailOf(sighted).key())),
 				new ComponentUpdate(DETAIL_ICON_ID, Map.of(
 					ComponentType.PROP_ITEM_ID, detailIcon(sighted))),
 				new ComponentUpdate(EXCHANGE_ARROW_ID, Map.of(
@@ -503,41 +505,45 @@ public final class TipHud {
 	 * to fit something shorter would be a smaller fact pushing out a bigger one.
 	 */
 	/**
-	 * The second line, and whether it is still something a client could translate.
+	 * The second line, as a key for the client to translate or as words, the other one empty.
 	 *
 	 * <p>A single fact is passed on as a translation key, so a mod that supplied one gets it said
-	 * in the reader's own language. Two facts joined by a dot are no longer a key and never resolve
-	 * as one, so they travel as the words themselves - handing the client "mymod.tip.thing - 50%
-	 * full" to look up asks it a question with no answer.
+	 * in the reader's own language. Facts joined by a dot are no longer a key, so each is put into
+	 * words here first: a key among them would be shown as it is written.
 	 */
-	private record Detail(String text, boolean joined) {}
+	private record Detail(String words, String key) {}
 
 	private static Detail detailOf(Sighted sighted) {
-		String text = detailText(sighted);
-		return new Detail(text, text.contains(BETWEEN));
+		int room = detailWidth(sighted);
+		List<String> facts = sighted.details().stream().map(BlockTipApi.Tip::line).filter(line -> !line.isBlank()).toList();
+		if (facts.isEmpty()) return new Detail("", "");
+
+		// Short of room, a first fact that came with a picture is left to it, if that lets the rest be said.
+		BlockTipApi.Tip first = sighted.details().getFirst();
+		if (facts.size() > 1 && !first.line().isBlank() && !first.icon().isBlank() && first.resultIcon().isBlank()
+				&& fitting(facts, room) < facts.size() && fitting(facts.subList(1, facts.size()), room) == facts.size() - 1) {
+			facts = facts.subList(1, facts.size());
+		}
+
+		int said = fitting(facts, room);
+		if (said == 1) return new Detail("", facts.getFirst());
+		return new Detail(String.join(BETWEEN, facts.subList(0, said).stream().map(TipHud::inWords).toList()), "");
 	}
 
-	private static String detailText(Sighted sighted) {
-		int room = detailWidth(sighted);
-		StringBuilder line = new StringBuilder();
-		int width = 0;
-
-		for (BlockTipApi.Tip tip : sighted.details()) {
-			String detail = tip.line();
-			if (detail.isBlank()) continue;
-
-			if (line.isEmpty()) {
-				line.append(detail);
-				width = textWidth(detail);
-				continue;
-			}
-
-			if (width + textWidth(BETWEEN) + textWidth(detail) > room) break;
-
-			line.append(BETWEEN).append(detail);
-			width += textWidth(BETWEEN) + textWidth(detail);
+	/** How many of these facts the line has room for, the first whether it has or not. */
+	private static int fitting(List<String> facts, int room) {
+		int width = textWidth(inWords(facts.getFirst()));
+		int said = 1;
+		while (said < facts.size()) {
+			width += textWidth(BETWEEN) + textWidth(inWords(facts.get(said)));
+			if (width > room) break;
+			said++;
 		}
-		return line.toString();
+		return said;
+	}
+
+	private static String inWords(String line) {
+		return Language.getInstance().getOrDefault(line);
 	}
 
 	static int textWidth(String text) {
@@ -767,7 +773,8 @@ public final class TipHud {
 				.build())
 			.component(new ComponentBuilder(DETAIL_ID, ComponentType.TEXT)
 				.bounds(detailTextX, detailY, detailWidth, 9)
-				.prop(detail.joined() ? ComponentType.PROP_TEXT : ComponentType.PROP_TEXT_KEY, detail.text())
+				.prop(ComponentType.PROP_TEXT, detail.words())
+				.prop(ComponentType.PROP_TEXT_KEY, detail.key())
 				.prop(ComponentType.PROP_WRAP_WIDTH, String.valueOf(detailWidth))
 				.prop(ComponentType.PROP_MAX_LINES, "1")
 				.prop(ComponentType.PROP_COLOR, DETAIL_COLOR)
