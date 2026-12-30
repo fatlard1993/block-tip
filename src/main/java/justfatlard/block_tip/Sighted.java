@@ -268,11 +268,13 @@ public record Sighted(String blockId, String itemId, String itemComponents, Stri
 
 	/**
 	 * The translation key where there is one, rather than the translated words,
-	 * so the client says it in its own language. Anything else, including a name
-	 * somebody typed, travels as it reads.
+	 * so the client says it in its own language. Anything else travels as it reads: a name somebody
+	 * typed, one with a blank to fill or more words after it, which its key alone would lose, and
+	 * one with a fallback, given because a player's game may not know the key.
 	 */
 	static String textOf(Component name) {
-		if (name.getContents() instanceof TranslatableContents translatable) {
+		if (name.getContents() instanceof TranslatableContents translatable && translatable.getArgs().length == 0
+				&& translatable.getFallback() == null && name.getSiblings().isEmpty()) {
 			return translatable.getKey();
 		}
 		return name.getString();

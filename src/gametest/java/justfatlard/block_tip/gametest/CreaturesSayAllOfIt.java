@@ -64,6 +64,7 @@ public final class CreaturesSayAllOfIt implements FabricClientGameTest {
 				context.waitTicks(3);
 			}
 			saysItInWords(context, server, connection);
+			titlesReadWhole(context, server);
 			System.out.println("[block-tip-test] creatures say all of it passed");
 		}
 	}
@@ -85,7 +86,7 @@ public final class CreaturesSayAllOfIt implements FabricClientGameTest {
 		for (boolean held : new boolean[] {true, false, true}) {
 			server.runOnServer(s -> calf.setAgeLocked(held));
 			context.waitTicks(20);
-			String read = context.computeOnClient(client -> shown());
+			String read = context.computeOnClient(client -> shown("detail"));
 			String should = held ? "Wheat \u00B7 Won't grow" : "Wheat";
 			context.takeScreenshot("block-tip-calf-words-" + (held ? "held" : "let-go"));
 			if (!read.equals(should)) wrong.add((held ? "held" : "let go") + ", its card reads '" + read + "', not '" + should + "'");
@@ -93,21 +94,40 @@ public final class CreaturesSayAllOfIt implements FabricClientGameTest {
 		// Held and tagged, it has more to say than there is room for: the wheat is left to its picture.
 		server.runOnServer(s -> calf.addTag(TAG));
 		context.waitTicks(20);
-		String full = context.computeOnClient(client -> shown());
+		String full = context.computeOnClient(client -> shown("detail"));
 		if (!full.equals("Won't grow \u00B7 Waiting for you \u00B7 Shy")) wrong.add("with three things to say besides its food, its card reads '" + full + "'");
 		context.takeScreenshot("block-tip-calf-full-card");
 		server.runOnServer(s -> calf.discard());
 		check(wrong.isEmpty(), String.join("; ", wrong));
 	}
 
-	/** The card's second line as it is drawn on this player's screen. */
-	private static String shown() {
+	/** Names a key alone would not say: one with a blank to fill, one with more after it, one the player's game does not know. */
+	private static void titlesReadWhole(ClientGameTestContext context, TestServerContext server) {
+		List<String> wrong = new ArrayList<>();
+		for (String[] name : new String[][] {
+				{"{translate:\"item.minecraft.wheat\"}", "Wheat"},
+				{"{translate:\"block.minecraft.player_head.named\",with:[\"Somebody\"]}", "Somebody's Head"},
+				{"{translate:\"item.minecraft.wheat\",extra:[\" of the hills\"]}", "Wheat of the hills"},
+				{"{translate:\"block-tip.nobody.knows.this\",fallback:\"Stone Giant\"}", "Stone Giant"}}) {
+			server.runCommand("item replace entity @a weapon.mainhand with air");
+			context.waitTicks(10);
+			server.runCommand("item replace entity @a weapon.mainhand with stick[item_name=" + name[0] + "]");
+			context.waitTicks(10);
+			String read = context.computeOnClient(client -> shown("label"));
+			if (!read.equals(name[1])) wrong.add("a title reads '" + read + "', not '" + name[1] + "'");
+		}
+		server.runCommand("item replace entity @a weapon.mainhand with air");
+		check(wrong.isEmpty(), String.join("; ", wrong));
+	}
+
+	/** One part of the card as it is drawn on this player's screen: {@code label} its title, {@code detail} the line under it. */
+	private static String shown(String part) {
 		HudOverlay card = HudManager.getActiveOverlays().get("block-tip:tip");
 		if (card == null) return "no card";
 		try {
 			Field words = TextComponent.class.getDeclaredField("displayText");
 			words.setAccessible(true);
-			return (String) words.get(card.componentIndex.get("detail"));
+			return (String) words.get(card.componentIndex.get(part));
 		} catch (ReflectiveOperationException moved) {
 			throw new AssertionError(moved);
 		}
