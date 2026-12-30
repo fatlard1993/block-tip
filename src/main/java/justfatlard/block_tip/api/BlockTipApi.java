@@ -436,6 +436,9 @@ public final class BlockTipApi {
 	 * of one id mostly do not. A hint about how to trade with somebody is worth showing right up
 	 * until they are already trading.
 	 *
+	 * <p>Several mods can speak about one creature, and their lines share the card in registration
+	 * order, as many as fit, so keep yours to a few words.
+	 *
 	 * <p>Called on the look tick, same as the block providers, so the same rule applies: cheap, and
 	 * return null early.
 	 */
@@ -482,24 +485,29 @@ public final class BlockTipApi {
 	}
 
 	/**
-	 * The line to add for an entity, or null.
-	 *
-	 * <p>No priorities here yet, because nothing has needed to argue: registration order decides,
-	 * and the first answer wins.
+	 * Everything anybody has to say about this creature, in registration order: a dragon that will
+	 * not grow is also somebody's companion, waiting. The card shows as many as it has room for.
 	 *
 	 * @hidden used by block-tip itself
 	 */
-	public static String detailForEntity(Entity entity, ServerPlayer player) {
+	public static List<String> linesForEntity(Entity entity, ServerPlayer player) {
+		List<String> found = new ArrayList<>();
 		for (EntityTipProvider provider : ENTITY_PROVIDERS) {
 			try {
 				String line = provider.describe(entity, player);
-				if (line != null && !line.isBlank()) return line;
+				if (line != null && !line.isBlank() && !found.contains(line) && found.size() < MOST_LINES) found.add(line);
 			} catch (Exception | LinkageError error) {
 				// A third party's provider is not allowed to break looking at things.
 				broke(provider, error);
 			}
 		}
-		return null;
+		return found;
+	}
+
+	/** The first of {@link #linesForEntity}, or null. */
+	public static String detailForEntity(Entity entity, ServerPlayer player) {
+		List<String> lines = linesForEntity(entity, player);
+		return lines.isEmpty() ? null : lines.getFirst();
 	}
 
 	/**

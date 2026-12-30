@@ -43,7 +43,7 @@ Other mods can add to the card through `BlockTipApi`:
 
 - `line`: a fixed line for a block id
 - `describe` / `illustrate`: a line, or a line with an item picture (or two with an arrow between: hold this, get that), worked out from the block in front of the player, with an optional priority for where it falls on a shared line
-- `describeEntity`: a line for a creature
+- `describeEntity`: a line for a creature; several mods' lines share the card, as many as fit
 - `meterEntity`: a second bar for a creature, drawn over its health: fuel, charge, anything it spends
 - `slice`: a line that stays up under the card, whatever the player is looking at, for as long as it has something to say: how far a lead has run, a timer
 - `name` / `nameEntity`: replace the card's title

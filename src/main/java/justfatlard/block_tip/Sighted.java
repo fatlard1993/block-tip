@@ -10,6 +10,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -181,8 +182,8 @@ public record Sighted(String blockId, String itemId, String itemComponents, Stri
 		BlockTipApi.Tip exchange = Interactions.of(entity);
 		if (exchange != null) details.add(exchange);
 
-		String added = BlockTipApi.detailForEntity(entity, player);
-		if (added != null && !added.isBlank()) details.add(BlockTipApi.Tip.of(added));
+		if (entity instanceof AgeableMob young && young.isBaby() && young.isAgeLocked()) details.add(BlockTipApi.Tip.of("Won't grow"));
+		for (String added : BlockTipApi.linesForEntity(entity, player)) details.add(BlockTipApi.Tip.of(added));
 
 		return List.copyOf(details);
 	}
