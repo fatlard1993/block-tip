@@ -8,7 +8,7 @@
 - **A player's head is named for its player.**
 - **Modded things say whose they are**: the mod's name sits small at the end of the name line. Vanilla things say nothing.
 - **Whichever is nearer wins.** A cow in front of a wall names the cow.
-- **The bottom edge is a gauge.** It fills as the block you are mining gives way. On a creature it is a red bar of the health it has left, on a crop a green bar of how far it has grown, full when it is ready to pick.
+- **The bottom edge is a gauge.** It fills as the block you are mining gives way. On a creature it is a red bar of the health it has left, sometimes with a second bar over it, on a crop a green bar of how far it has grown, full when it is ready to pick.
 - **Spectators get no card.**
 
 ## What it says about vanilla
@@ -31,7 +31,17 @@ Crop growth is the green fill along the bottom edge: wheat and the other crops, 
 
 ### Animals
 
-An animal's line starts with what it breeds on, the food's picture in front of its name. One that takes several foods shows them in turn, a second and a half each and up to eight, every animal of a kind in step.
+An animal's line says what it is ready for, with a thin second bar over its health when there is a wait:
+
+| The animal | It says | The second bar |
+|------------|---------|----------------|
+| Can breed | What it breeds on | None |
+| Has been fed, and wants a mate | A red heart, **In love** | None |
+| Has bred, and cannot yet again | An empty heart and the time left, **4:10** | Blue, full when it can |
+| Is growing up | **Grown in 12:30** | Green, full when it is grown |
+| Is kept young | **Won't grow** | None |
+
+The food is there only while the animal is ready to breed, its picture in front of its name. One that takes several foods shows them in turn, a second and a half each and up to eight, every animal of a kind in step.
 
 A golden dandelion in the corner of a creature's picture means one has been used on it: it stays the age it is, and the line says **Won't grow**. Every creature that takes one shows it, tadpoles and other mods' babies included, until a second dandelion lets it go. When other mods have something to say about a creature too, as many as fit share the line, a dot between them.
 

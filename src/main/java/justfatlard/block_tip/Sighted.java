@@ -164,7 +164,13 @@ public record Sighted(String blockId, String itemId, String itemComponents, Stri
 		float health = healthFractionOf(entity);
 		return new Sighted("", icon, "", named != null ? named : textOf(entity.getDisplayName()), details, false, underBar,
 			modName, Advice.Mark.NONE, "", health < 0F ? Gauge.NONE : Gauge.HEALTH, Math.max(0F, health),
-			BlockTipApi.meterFor(entity, player));
+			meterOf(entity, player));
+	}
+
+	/** A mod's own second bar first: one that measures its creature some other way knows it better. */
+	private static BlockTipApi.Meter meterOf(Entity entity, ServerPlayer player) {
+		BlockTipApi.Meter told = BlockTipApi.meterFor(entity, player);
+		return told != null ? told : Ages.meter(entity);
 	}
 
 	/**
@@ -182,8 +188,10 @@ public record Sighted(String blockId, String itemId, String itemComponents, Stri
 		// the thing that was never missing.
 		// The food leads, with its picture, and the exchange rides the far end of the same row:
 		// wheat, the word, then bucket to milk.
-		BlockTipApi.Tip feed = Breeding.of(entity);
+		BlockTipApi.Tip feed = Ages.readyToBreed(entity) ? Breeding.of(entity) : null;
 		if (feed != null) details.add(feed);
+		BlockTipApi.Tip age = Ages.line(entity);
+		if (age != null) details.add(age);
 
 		BlockTipApi.Tip exchange = Interactions.of(entity);
 		if (exchange != null) details.add(exchange);

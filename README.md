@@ -16,6 +16,7 @@ The card has two rows at most. The first is the name; the second, when there is 
 - **Marks at the end of the name say whether what is in your hand will do.** Red means swinging costs you something; yellow and green mean it does not. Nothing appears when anything will.
 - **A skull on the block's picture** means mobs can spawn on top of that block.
 - **The bottom edge is a gauge**: the block you are mining giving way, a creature's health, a crop's growth.
+- **An animal says how long** until it can breed again, or until it is grown, and what it eats only while it is ready to breed. A golden dandelion on its picture means it won't grow.
 - **Switch to another item in your hotbar** and the card names it for two seconds.
 - **`/blocktip`** flips it on or off, `/blocktip sneak` shows it only while sneaking, and `/blocktip hide` never names the block you are looking at again. Each changes only your own card.
 

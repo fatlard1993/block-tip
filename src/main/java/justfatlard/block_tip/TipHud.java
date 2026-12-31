@@ -40,6 +40,10 @@ public final class TipHud {
 	private static final String LABEL_ID = "label";
 	private static final String DETAIL_ID = "detail";
 	private static final String DETAIL_ICON_ID = "detail-icon";
+	/** The detail's picture when that is a heart, which no item is. */
+	private static final String HEART_ID = "heart";
+	private static final String HEART_SHAPE_ID = "heart-shape";
+	private static final int HEART_SIZE = 9;
 	private static final String EXCHANGE_ARROW_ID = "exchange-arrow";
 	private static final String RESULT_ICON_ID = "result-icon";
 	private static final String EXCHANGE_HELD_ID = "exchange-held";
@@ -175,7 +179,7 @@ public final class TipHud {
 	private static final String PROGRESS_ID = "progress";
 	private static final int PROGRESS_HEIGHT = 2;
 	private static final String PROGRESS_COLOR = "#FFE0E0E0";
-	/** A mod's second bar for a creature, sat on top of the health bar so the two read as a pair. */
+	/** A creature's second bar, its age or whatever a mod measures, sat on top of the health bar so the two read as a pair. */
 	private static final String METER_ID = "meter";
 	/** The meter's whole length, faint, so an empty reserve reads as empty rather than as no bar. */
 	private static final String METER_TRACK_ID = "meter-track";
@@ -334,7 +338,11 @@ public final class TipHud {
 					ComponentType.PROP_TEXT, detailOf(sighted).words(),
 					ComponentType.PROP_TEXT_KEY, detailOf(sighted).key())),
 				new ComponentUpdate(DETAIL_ICON_ID, Map.of(
-					ComponentType.PROP_ITEM_ID, detailIcon(sighted))),
+					ComponentType.PROP_ITEM_ID, detailItem(sighted))),
+				new ComponentUpdate(HEART_SHAPE_ID, Map.of(
+					ComponentType.PROP_WIDTH, heartWidth(sighted, false))),
+				new ComponentUpdate(HEART_ID, Map.of(
+					ComponentType.PROP_WIDTH, heartWidth(sighted, true))),
 				new ComponentUpdate(EXCHANGE_ARROW_ID, Map.of(
 					ComponentType.PROP_TEXT, resultIcon(sighted).isBlank() ? "" : EXCHANGE_ARROW)),
 				new ComponentUpdate(RESULT_ICON_ID, Map.of(
@@ -437,6 +445,27 @@ public final class TipHud {
 		return sighted.details().isEmpty() ? "" : sighted.details().getFirst().icon();
 	}
 
+	private static String detailItem(Sighted sighted) {
+		String icon = detailIcon(sighted);
+		return Ages.isHeart(icon) ? "" : icon;
+	}
+
+	/** Nothing wide when there is no heart to draw. The empty one lies under the full one, as in a player's own health. */
+	private static String heartWidth(Sighted sighted, boolean full) {
+		String icon = detailIcon(sighted);
+		return String.valueOf(full ? icon.equals(Ages.HEART) ? HEART_SIZE : 0 : Ages.isHeart(icon) ? HEART_SIZE : 0);
+	}
+
+	private static justfatlard.pandorical.protocol.ComponentDef heart(String id, String which, int rowY, String width) {
+		return new ComponentBuilder(id, ComponentType.SPRITE)
+			.bounds(CONTENT_X + (ICON_DRAWN - HEART_SIZE) / 2, rowY, Integer.parseInt(width), HEART_SIZE)
+			.prop(ComponentType.PROP_TEXTURE, "minecraft:textures/gui/sprites/hud/heart/" + which + ".png")
+			.prop(ComponentType.PROP_TEXTURE_WIDTH, String.valueOf(HEART_SIZE))
+			.prop(ComponentType.PROP_TEXTURE_HEIGHT, String.valueOf(HEART_SIZE))
+			.prop(ComponentType.PROP_INTERP_TICKS, "1")
+			.build();
+	}
+
 	/**
 	 * The card's one exchange: a thing to hold and what it gets you, drawn as picture, arrow,
 	 * picture. At the head of the row when it is the first detail; otherwise at the far end of
@@ -526,7 +555,7 @@ public final class TipHud {
 
 		// Short of room, a first fact that came with a picture is left to it, if that lets the rest be said.
 		BlockTipApi.Tip first = sighted.details().getFirst();
-		if (facts.size() > 1 && !first.line().isBlank() && !first.icon().isBlank() && first.resultIcon().isBlank()
+		if (facts.size() > 1 && !first.line().isBlank() && !first.icon().isBlank() && first.resultIcon().isBlank() && !Ages.isHeart(first.icon())
 				&& fitting(facts, room) < facts.size() && fitting(facts.subList(1, facts.size()), room) == facts.size() - 1) {
 			facts = facts.subList(1, facts.size());
 		}
@@ -766,8 +795,10 @@ public final class TipHud {
 			.component(new ComponentBuilder(DETAIL_ICON_ID, ComponentType.ITEM_ICON)
 				.bounds(CONTENT_X - ICON_INSET, detailIconY, ICON_BOX, ICON_BOX)
 				.prop(ComponentType.PROP_SCALE, String.valueOf(ICON_SCALE))
-				.prop(ComponentType.PROP_ITEM_ID, detailIcon(sighted))
+				.prop(ComponentType.PROP_ITEM_ID, detailItem(sighted))
 				.build())
+			.component(heart(HEART_SHAPE_ID, "container", detailY, heartWidth(sighted, false)))
+			.component(heart(HEART_ID, "full", detailY, heartWidth(sighted, true)))
 			// The arrow and the second picture, built always and usually empty for the same
 			// reason the first picture is: a component that exists from the start can be updated
 			// in place, where one that appeared on first sight of a sheep would rebuild the card.

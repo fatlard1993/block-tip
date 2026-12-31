@@ -77,7 +77,7 @@ public final class CreaturesSayAllOfIt implements FabricClientGameTest {
 		}
 	}
 
-	/** What the player reads, on one calf held by a dandelion, let go and held again: the food by its name, and nothing left over from before. */
+	/** What the player reads, on one calf held by a dandelion, let go and held again: and nothing left over from before. */
 	private static void saysItInWords(ClientGameTestContext context, TestServerContext server, TestServerConnection connection) {
 		Cow calf = server.computeOnServer(s -> {
 			ServerPlayer player = connection.getServerPlayer();
@@ -95,15 +95,14 @@ public final class CreaturesSayAllOfIt implements FabricClientGameTest {
 			server.runOnServer(s -> calf.setAgeLocked(held));
 			context.waitTicks(20);
 			String read = context.computeOnClient(client -> shown("detail"));
-			String should = held ? "Wheat \u00B7 Won't grow" : "Wheat";
 			context.takeScreenshot("block-tip-calf-words-" + (held ? "held" : "let-go"));
-			if (!read.equals(should)) wrong.add((held ? "held" : "let go") + ", its card reads '" + read + "', not '" + should + "'");
+			if (held ? !read.equals("Won't grow") : !read.startsWith("Grown in ")) wrong.add((held ? "held" : "let go") + ", its card reads '" + read + "'");
 		}
-		// Held and tagged, it has more to say than there is room for: the wheat is left to its picture.
+		// Held and tagged, it has three things to say, and room for them.
 		server.runOnServer(s -> calf.addTag(TAG));
 		context.waitTicks(20);
 		String full = context.computeOnClient(client -> shown("detail"));
-		if (!full.equals("Won't grow \u00B7 Waiting for you \u00B7 Shy")) wrong.add("with three things to say besides its food, its card reads '" + full + "'");
+		if (!full.equals("Won't grow \u00B7 Waiting for you \u00B7 Shy")) wrong.add("with three things to say, its card reads '" + full + "'");
 		context.takeScreenshot("block-tip-calf-full-card");
 		server.runOnServer(s -> calf.discard());
 		check(wrong.isEmpty(), String.join("; ", wrong));
