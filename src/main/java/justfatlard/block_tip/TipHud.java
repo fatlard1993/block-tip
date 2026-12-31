@@ -45,6 +45,7 @@ public final class TipHud {
 	private static final String EXCHANGE_HELD_ID = "exchange-held";
 	private static final String MARK_ID = "mark";
 	private static final String SPAWN_ID = "spawn";
+	private static final String HELD_YOUNG_ID = "held-young";
 	private static final String SOURCE_ID = "source";
 	private static final String TOOL_ID = "tool";
 
@@ -64,6 +65,9 @@ public final class TipHud {
 	private static final int ICON_DRAWN = 12;
 	private static final float ICON_SCALE = (float) ICON_DRAWN / ICON_BOX;
 	private static final int ICON_INSET = (ICON_BOX - ICON_DRAWN) / 2;
+
+	/** The dandelion on a held creature's picture: the flower fills little of its item, so more than half size. */
+	private static final float HELD_YOUNG_SCALE = 0.75F;
 
 	static final int PADDING = 3;
 
@@ -342,6 +346,8 @@ public final class TipHud {
 					ComponentType.PROP_ITEM_ID, hasToolIcon(sighted) ? sighted.toolItem() : "")),
 				new ComponentUpdate(SPAWN_ID, Map.of(
 					ComponentType.PROP_TEXT, spawnText(sighted))),
+				new ComponentUpdate(HELD_YOUNG_ID, Map.of(
+					ComponentType.PROP_ITEM_ID, heldYoungIcon(sighted))),
 				new ComponentUpdate(MARK_ID, Map.of(
 					ComponentType.PROP_TEXT, markText(sighted),
 					ComponentType.PROP_COLOR, markColor(sighted))),
@@ -576,6 +582,10 @@ public final class TipHud {
 		return sighted.spawnable() ? MARK_SPAWN : "";
 	}
 
+	private static String heldYoungIcon(Sighted sighted) {
+		return sighted.heldYoung() ? "minecraft:golden_dandelion" : "";
+	}
+
 	private static String markText(Sighted sighted) {
 		return switch (sighted.mark()) {
 			case GOOD -> MARK_OK;
@@ -728,6 +738,12 @@ public final class TipHud {
 				.prop(ComponentType.PROP_SCALE, String.valueOf(ICON_SCALE))
 				.prop(ComponentType.PROP_ITEM_ID, sighted.itemId())
 				.prop(ComponentType.PROP_ITEM_COMPONENTS, sighted.itemComponents())
+				.build())
+			// The skull's place, which no creature uses: room for words can run out, and this must not.
+			.component(new ComponentBuilder(HELD_YOUNG_ID, ComponentType.ITEM_ICON)
+				.bounds(CONTENT_X - ICON_BOX / 2, iconTop - ICON_BOX / 2, ICON_BOX, ICON_BOX)
+				.prop(ComponentType.PROP_SCALE, String.valueOf(HELD_YOUNG_SCALE))
+				.prop(ComponentType.PROP_ITEM_ID, heldYoungIcon(sighted))
 				.build())
 			.component(new ComponentBuilder(LABEL_ID, ComponentType.TEXT)
 				.bounds(NAME_X, labelY, nameWidth, 9)

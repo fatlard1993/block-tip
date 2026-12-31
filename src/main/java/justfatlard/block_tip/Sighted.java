@@ -10,7 +10,6 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -75,6 +74,13 @@ public record Sighted(String blockId, String itemId, String itemComponents, Stri
 	 * it says how ripe it is instead, which is the one thing a player looks at a crop to learn.
 	 */
 	public enum Gauge { NONE, HEALTH, GROWTH }
+
+	/** What a golden dandelion did to it. The card draws the dandelion on its picture too: see {@link #heldYoung}. */
+	private static final BlockTipApi.Tip HELD_YOUNG = BlockTipApi.Tip.of("Won't grow");
+
+	public boolean heldYoung() {
+		return details.contains(HELD_YOUNG);
+	}
 
 	/** How far a tip will reach. A little past arm's length, so it answers before you arrive. */
 	private static final double RANGE = 6.0;
@@ -182,8 +188,11 @@ public record Sighted(String blockId, String itemId, String itemComponents, Stri
 		BlockTipApi.Tip exchange = Interactions.of(entity);
 		if (exchange != null) details.add(exchange);
 
-		if (entity instanceof AgeableMob young && young.isBaby() && young.isAgeLocked()) details.add(BlockTipApi.Tip.of("Won't grow"));
-		for (String added : BlockTipApi.linesForEntity(entity, player)) details.add(BlockTipApi.Tip.of(added));
+		if (BlockTipApi.isHeldYoung(entity)) details.add(HELD_YOUNG);
+		for (String added : BlockTipApi.linesForEntity(entity, player)) {
+			BlockTipApi.Tip tip = BlockTipApi.Tip.of(added);
+			if (!details.contains(tip)) details.add(tip);
+		}
 
 		return List.copyOf(details);
 	}

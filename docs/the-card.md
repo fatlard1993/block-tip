@@ -33,7 +33,7 @@ Crop growth is the green fill along the bottom edge: wheat and the other crops, 
 
 An animal's line starts with what it breeds on, the food's picture in front of its name. One that takes several foods shows them in turn, a second and a half each and up to eight, every animal of a kind in step.
 
-A baby held at its age by a golden dandelion says **Won't grow**. When other mods have something to say about a creature too, as many as fit share the line, a dot between them.
+A golden dandelion in the corner of a creature's picture means one has been used on it: it stays the age it is, and the line says **Won't grow**. Every creature that takes one shows it, tadpoles and other mods' babies included, until a second dandelion lets it go. When other mods have something to say about a creature too, as many as fit share the line, a dot between them.
 
 What it gives you sits at the far end of the line, as two pictures and an arrow: bucket to milk for a grown cow or goat, bowl to stew for a grown mooshroom, shears to wool of its colour for a grown sheep that has not been sheared.
 

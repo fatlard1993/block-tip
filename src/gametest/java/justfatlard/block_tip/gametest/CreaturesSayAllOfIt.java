@@ -2,6 +2,7 @@ package justfatlard.block_tip.gametest;
 
 import justfatlard.block_tip.Sighted;
 import justfatlard.block_tip.api.BlockTipApi;
+import justfatlard.pandorical.client.component.ItemIconComponent;
 import justfatlard.pandorical.client.component.TextComponent;
 import justfatlard.pandorical.client.hud.HudManager;
 import justfatlard.pandorical.client.hud.HudOverlay;
@@ -13,22 +14,28 @@ import net.fabricmc.fabric.api.client.gametest.v1.context.TestServerContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
 import net.minecraft.commands.arguments.EntityAnchorArgument;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.animal.cow.Cow;
+import net.minecraft.world.item.ItemStack;
 
 import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Two mods with a line each about one creature are both on its card, and a baby held by a golden dandelion says it won't grow. */
+/** Two mods with a line each about one creature are both on its card, and a creature a golden dandelion was used on shows it and says it won't grow. */
 public final class CreaturesSayAllOfIt implements FabricClientGameTest {
 	private static final String TAG = "creatures_say_all_of_it";
+	private static final String KEPT = "kept_young";
 
 	static {
 		BlockTipApi.describeEntity((entity, player) -> entity.entityTags().contains(TAG) ? "Waiting for you" : null);
 		BlockTipApi.describeEntity((entity, player) -> entity.entityTags().contains(TAG) ? "Shy" : null);
+		BlockTipApi.heldYoung(entity -> entity.entityTags().contains(KEPT));
 	}
 
 	@Override
@@ -64,6 +71,7 @@ public final class CreaturesSayAllOfIt implements FabricClientGameTest {
 				context.waitTicks(3);
 			}
 			saysItInWords(context, server, connection);
+			dandelionShows(context, server, connection);
 			titlesReadWhole(context, server);
 			System.out.println("[block-tip-test] creatures say all of it passed");
 		}
@@ -99,6 +107,46 @@ public final class CreaturesSayAllOfIt implements FabricClientGameTest {
 		context.takeScreenshot("block-tip-calf-full-card");
 		server.runOnServer(s -> calf.discard());
 		check(wrong.isEmpty(), String.join("; ", wrong));
+	}
+
+	/** The dandelion on the picture: a calf's, a tadpole's, which is no animal to the game, and one a mod answers for; gone when it is let go. */
+	private static void dandelionShows(ClientGameTestContext context, TestServerContext server, TestServerConnection connection) {
+		List<String> wrong = new ArrayList<>();
+		for (EntityType<? extends Mob> type : List.of(EntityTypes.COW, EntityTypes.TADPOLE, EntityTypes.ZOMBIE)) {
+			for (boolean held : new boolean[] {false, true, false}) {
+				String nbt = type == EntityTypes.ZOMBIE ? held ? "Tags:[\"" + KEPT + "\"]" : "" : "Age:-1000,AgeLocked:" + (held ? "1b" : "0b");
+				Mob mob = server.computeOnServer(s -> {
+					ServerPlayer player = connection.getServerPlayer();
+					BlockPos at = player.blockPosition().east(2);
+					s.getCommands().performPrefixedCommand(s.createCommandSourceStack().withSuppressedOutput(), "summon " + EntityType.getKey(type)
+						+ " " + (at.getX() + 0.5) + " " + at.getY() + " " + (at.getZ() + 0.5) + " {NoAI:1b,NoGravity:1b,Silent:1b" + (nbt.isEmpty() ? "" : "," + nbt) + "}");
+					Mob one = s.overworld().getEntitiesOfClass(Mob.class, player.getBoundingBox().inflate(6), found -> found.getType() == type).getFirst();
+					player.lookAt(EntityAnchorArgument.Anchor.EYES, one.getBoundingBox().getCenter());
+					return one;
+				});
+				context.waitTicks(20);
+				String what = EntityType.getKey(type).getPath() + (held ? " held" : " not held");
+				String icon = context.computeOnClient(client -> drawnItem("held-young")), read = context.computeOnClient(client -> shown("detail"));
+				if (!icon.equals(held ? "minecraft:golden_dandelion" : "minecraft:air")) wrong.add(what + " has " + icon + " on its picture");
+				if (read.contains("Won't grow") != held) wrong.add(what + " reads '" + read + "'");
+				context.takeScreenshot("block-tip-dandelion-" + what.replace(' ', '-'));
+				server.runOnServer(s -> mob.discard());
+				context.waitTicks(3);
+			}
+		}
+		check(wrong.isEmpty(), String.join("; ", wrong));
+	}
+
+	private static String drawnItem(String part) {
+		HudOverlay card = HudManager.getActiveOverlays().get("block-tip:tip");
+		if (card == null) return "no card";
+		try {
+			Field stack = ItemIconComponent.class.getDeclaredField("stack");
+			stack.setAccessible(true);
+			return BuiltInRegistries.ITEM.getKey(((ItemStack) stack.get(card.componentIndex.get(part))).getItem()).toString();
+		} catch (ReflectiveOperationException moved) {
+			throw new AssertionError(moved);
+		}
 	}
 
 	/** Names a key alone would not say: one with a blank to fill, one with more after it, one the player's game does not know. */

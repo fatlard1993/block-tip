@@ -11,7 +11,9 @@ import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.animal.frog.Tadpole;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -444,6 +446,39 @@ public final class BlockTipApi {
 	 */
 	public static void describeEntity(EntityTipProvider provider) {
 		ENTITY_PROVIDERS.add(provider);
+	}
+
+	private static final List<HeldYoung> HELD_YOUNG = new ArrayList<>();
+
+	/**
+	 * Say which of your own creatures a golden dandelion is holding young. The game's are known
+	 * already; one that keeps its own age has to be asked about. The card gives it the dandelion and
+	 * "Won't grow", so say neither yourself. Called on the look tick, so cheap.
+	 *
+	 * <p>New in 1.3.13. An older block-tip throws a {@link LinkageError}: catch it, and give the
+	 * words through {@link #describeEntity} instead.
+	 */
+	public static void heldYoung(HeldYoung provider) {
+		HELD_YOUNG.add(provider);
+	}
+
+	/** Whether a golden dandelion is keeping this creature from growing. */
+	public static boolean isHeldYoung(Entity entity) {
+		if (entity instanceof AgeableMob young && young.isBaby() && young.isAgeLocked()) return true;
+		if (entity instanceof Tadpole tadpole && tadpole.isAgeLocked()) return true;
+		for (HeldYoung provider : HELD_YOUNG) {
+			try {
+				if (provider.holds(entity)) return true;
+			} catch (Exception | LinkageError error) {
+				broke(provider, error);
+			}
+		}
+		return false;
+	}
+
+	@FunctionalInterface
+	public interface HeldYoung {
+		boolean holds(Entity entity);
 	}
 
 	private static final List<SliceProvider> SLICES = new ArrayList<>();
