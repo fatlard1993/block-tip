@@ -111,7 +111,8 @@ record Advice(Mark mark, String toolItem) {
 			: state.is(BlockTags.MINEABLE_WITH_SHOVEL) ? "shovel"
 			: state.is(BlockTags.MINEABLE_WITH_HOE) ? "hoe"
 			: null;
-		if (tool == null) return "";
+		// No tool is made for wool, but shears go through it five times as fast, and say so themselves.
+		if (tool == null) return helps(new ItemStack(Items.SHEARS), state) ? SHEARS : "";
 
 		String tier = state.is(BlockTags.NEEDS_DIAMOND_TOOL) ? "diamond"
 			: state.is(BlockTags.NEEDS_IRON_TOOL) ? "iron"
